@@ -1,21 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://jacktravolta.github.io/maestrohome.cl/</loc>
+    <loc>https://jacktravolta.github.io/maestrohome.cl/index1.html</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://jacktravolta.github.io/maestrohome.cl/privacidad.html</loc>
+    <loc>https://jacktravolta.github.io/maestrohome.cl/index2.html</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://jacktravolta.github.io/maestrohome.cl/terminos.html</loc>
+    <loc>https://jacktravolta.github.io/maestrohome.cl/index3.html</loc>
     <lastmod>2026-12-28</lastmod>
-    <changefreq>yearly</changefreq>
-    <priority>0.3</priority>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jacktravolta.github.io/maestrohome.cl/index4.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://jacktravolta.github.io/maestrohome.cl/index5.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 </urlset>
