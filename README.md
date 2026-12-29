@@ -41,6 +41,19 @@ python3 -m http.server 8088
 
 Luego abrir <http://127.0.0.1:8088/>.
 
+## SEO
+
+- Título de 52 caracteres y meta description de 134 caracteres en las cinco propuestas.
+- `canonical` autorreferente, `og:url`, Open Graph completo (`og:image` 1200×630) y tarjetas de Twitter en cada propuesta.
+- Datos estructurados JSON-LD `Organization` con correo, teléfono, `areaServed` (Chile) y `contactPoint`.
+- `sitemap.xml` con las cinco propuestas indexables y `robots.txt` apuntando al sitemap.
+- `index.html` (índice) y las páginas legales usan `noindex` para no competir con las propuestas.
+- Imágenes WebP con `srcset`, `sizes`, dimensiones explícitas, `loading="lazy"` y texto alternativo; preload de fuentes y de la imagen principal.
+
+## Publicación
+
+El contenido de este repositorio se genera desde la carpeta `site/` del proyecto local: se copia todo excepto `api/` (backend PHP) y se reemplaza la base `https://maestrohome.cl/` por `https://jacktravolta.github.io/maestrohome.cl/` en canonical, Open Graph, JSON-LD, `sitemap.xml` y `robots.txt`. GitHub Pages publica desde la rama `main`, carpeta raíz, con HTTPS forzado y `.nojekyll`.
+
 ## Pendientes antes de publicar en el dominio definitivo
 
 - Confirmar razón social, RUT y domicilio para el footer legal.
