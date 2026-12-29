@@ -1,0 +1,331 @@
+/* ==========================================================================
+   MaestroHome · Variante 4 — Boutique minimal
+   Composición centrada, mucho aire, líneas finas y tipografía protagonista.
+   Usa tokens de core.css (modo día / noche).
+   ========================================================================== */
+
+.v4-accent { color: var(--link); }
+
+/* ---------- Hero ---------- */
+.v4-hero {
+  padding: 80px 0 92px;
+  background:
+    radial-gradient(760px 420px at 50% -12%, rgba(7, 155, 155, .1), transparent 70%),
+    var(--bg);
+  transition: background-color .25s ease;
+}
+[data-theme="dark"] .v4-hero {
+  background:
+    radial-gradient(760px 420px at 50% -12%, rgba(43, 179, 174, .16), transparent 70%),
+    var(--bg);
+}
+.v4-hero__inner { max-width: 900px; margin-inline: auto; text-align: center; }
+.v4-hero .eyebrow { justify-content: center; }
+.v4-hero h1 {
+  margin-bottom: 20px;
+  font-size: clamp(2.2rem, 5vw, 3.55rem);
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.v4-hero__lead {
+  max-width: 700px;
+  margin: 0 auto 30px;
+  font-size: 1.06rem;
+  color: var(--muted);
+}
+.v4-hero__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+.v4-hero__figure { position: relative; margin-top: 52px; }
+.v4-hero__media {
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 21 / 9;
+  border-radius: 32px;
+  background: var(--surface-3);
+  box-shadow: var(--shadow-lg);
+}
+.v4-hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 36%; }
+.v4-hero__strip {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 880px;
+  margin: -42px auto 0;
+  padding: 18px 10px;
+  list-style: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md);
+}
+.v4-hero__strip li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 4px 18px;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .85rem;
+  color: var(--heading);
+  text-align: left;
+}
+.v4-hero__strip li + li { border-left: 1px solid var(--border); }
+.v4-hero__strip svg { width: 19px; height: 19px; flex: 0 0 auto; color: var(--link); }
+
+/* ---------- Quiénes somos ---------- */
+.v4-about { padding-top: 36px; }
+.v4-about__cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+  max-width: 1000px;
+  margin: 0 auto 28px;
+}
+.v4-about__cols p { margin: 0; font-size: .98rem; color: var(--text); }
+.v4-about__checks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px 28px;
+  max-width: 1000px;
+  margin: 0 auto 44px;
+  padding: 0;
+  list-style: none;
+}
+.v4-about__checks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: .9rem;
+  line-height: 1.55;
+  color: var(--text);
+}
+.v4-about__checks svg { width: 20px; height: 20px; flex: 0 0 auto; margin-top: 2px; color: var(--link); }
+.v4-about__figure {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  aspect-ratio: 21 / 8.6;
+  border-radius: 32px;
+  background: var(--surface-3);
+  box-shadow: var(--shadow-md);
+}
+.v4-about__figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.v4-about__figure figcaption {
+  position: absolute;
+  left: 22px;
+  bottom: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-width: 380px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(11, 34, 60, .86);
+  color: #fff;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.v4-about__figure figcaption strong { font-family: var(--font-head); font-size: .9rem; }
+.v4-about__figure figcaption span { font-size: .8rem; line-height: 1.45; color: rgba(255, 255, 255, .84); }
+
+/* ---------- Especialidades ---------- */
+.v4-services { background: var(--bg-alt); }
+.v4-services .section-note { text-align: center; }
+.v4 .gallery__viewport,
+.v4 .gallery__figure { border-radius: 24px; }
+.v4 .gallery__caption { padding: 26px 32px 28px; }
+
+/* ---------- A quiénes atendemos ---------- */
+.v4-aud-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 30px 26px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v4-aud {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-strong);
+  transition: border-color .2s ease;
+}
+.v4-aud:hover { border-top-color: var(--teal); }
+.v4-aud__num {
+  display: block;
+  margin-bottom: 18px;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .74rem;
+  letter-spacing: .16em;
+  color: var(--muted);
+}
+.v4-aud__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--link);
+}
+.v4-aud__icon svg { width: 20px; height: 20px; }
+.v4-aud h3 { margin-bottom: 8px; font-size: 1.01rem; line-height: 1.3; }
+.v4-aud p { margin: 0; font-size: .89rem; color: var(--muted); }
+
+/* ---------- Cómo trabajamos ---------- */
+.v4-process { background: var(--bg-alt); }
+.v4-steps {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v4-steps::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 17%;
+  right: 17%;
+  border-top: 1px dashed var(--border-strong);
+}
+.v4-step { position: relative; z-index: 1; padding: 0 10px; text-align: center; }
+.v4-step__num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 20px;
+  border-radius: 50%;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--border-strong);
+  color: var(--heading);
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .95rem;
+  letter-spacing: .04em;
+}
+.v4-step h3 { margin-bottom: 8px; font-size: 1.08rem; }
+.v4-step p { max-width: 300px; margin: 0 auto; font-size: .93rem; color: var(--muted); }
+.v4-process__cta { margin-top: 40px; text-align: center; }
+
+/* ---------- Por qué elegir MaestroHome ---------- */
+.v4-reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 44px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.v4-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.v4-reason:nth-child(5) { grid-column: 1 / -1; }
+.v4-reason__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: var(--teal-soft);
+  color: var(--link);
+}
+.v4-reason__icon svg { width: 15px; height: 15px; }
+.v4-reason h3 { margin-bottom: 4px; font-size: 1.02rem; }
+.v4-reason p { margin: 0; font-size: .92rem; color: var(--muted); }
+
+/* ---------- Contacto ---------- */
+.v4-contact { background: var(--bg-alt); }
+.v4-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr);
+  gap: 56px;
+  align-items: start;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+.v4-contact__info { padding-top: 8px; }
+.v4-contact__info .btn { margin-top: 4px; }
+.v4 .v4-contact__form { border-radius: 24px; box-shadow: var(--shadow-sm); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1060px) {
+  .v4-aud-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .v4-aud:last-child { grid-column: span 2; }
+}
+
+@media (max-width: 920px) {
+  .v4-hero { padding: 56px 0 76px; }
+  .v4-hero__figure { margin-top: 40px; }
+  .v4-hero__media { aspect-ratio: 16 / 9; border-radius: 26px; }
+  .v4-about__figure { aspect-ratio: 16 / 8; border-radius: 26px; }
+
+  .v4-contact__grid { grid-template-columns: 1fr; gap: 36px; max-width: 640px; }
+  .v4-contact__info { padding-top: 0; }
+}
+
+@media (max-width: 800px) {
+  .v4-about__cols { grid-template-columns: 1fr; gap: 16px; }
+  .v4-about__checks { grid-template-columns: 1fr; gap: 10px; margin-bottom: 34px; max-width: 640px; margin-inline: auto; }
+  .v4-hero__strip li { font-size: .8rem; padding: 4px 12px; }
+
+  .v4-steps { grid-template-columns: 1fr; gap: 26px; max-width: 540px; margin-inline: auto; }
+  .v4-steps::before { display: none; }
+  .v4-step {
+    display: grid;
+    grid-template-columns: 58px minmax(0, 1fr);
+    column-gap: 16px;
+    align-items: center;
+    padding: 0;
+    text-align: left;
+  }
+  .v4-step__num { grid-row: span 2; width: 56px; height: 56px; margin-bottom: 0; background: transparent; }
+  .v4-step h3 { margin-bottom: 2px; align-self: end; }
+  .v4-step p { max-width: none; margin: 0; align-self: start; }
+
+  .v4-reasons { grid-template-columns: 1fr; }
+  .v4-reason:nth-child(5) { grid-column: auto; }
+}
+
+@media (max-width: 600px) {
+  .v4-hero { padding: 40px 0 60px; }
+  .v4-hero__actions .btn { flex: 1 1 100%; }
+  .v4-hero__media { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .v4-hero__figure { margin-top: 34px; }
+  .v4-hero__strip {
+    grid-template-columns: 1fr;
+    max-width: 340px;
+    margin: -18px auto 0;
+    padding: 10px 6px;
+    border-radius: 18px;
+  }
+  .v4-hero__strip li { justify-content: flex-start; padding: 10px 16px; }
+  .v4-hero__strip li + li { border-left: 0; border-top: 1px solid var(--border); }
+
+  .v4-about__figure { aspect-ratio: 4 / 3; border-radius: 22px; }
+  .v4-about__figure figcaption { left: 10px; right: 10px; bottom: 10px; max-width: none; padding: 12px 14px; }
+
+  .v4-aud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px 20px; }
+  .v4-aud:last-child { grid-column: 1 / -1; }
+}
+
+@media (max-width: 480px) {
+  .v4-aud-grid { grid-template-columns: 1fr; }
+  .v4-aud:last-child { grid-column: auto; }
+}

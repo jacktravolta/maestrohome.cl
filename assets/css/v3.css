@@ -1,0 +1,465 @@
+/* ==========================================================================
+   MaestroHome · Variante 3 — Institucional
+   Barra superior de contacto, hero azul marino con grilla técnica, secciones
+   numeradas, esquinas rectas y footer azul marino. Usa tokens de core.css.
+   ========================================================================== */
+
+/* ---------- Barra superior ---------- */
+.v3-topbar {
+  background: #0b223c;
+  color: rgba(232, 238, 244, .82);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.v3-topbar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 16px;
+  min-height: 40px;
+  padding: 6px 0;
+}
+.v3-topbar p {
+  margin: 0;
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .72rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: rgba(232, 238, 244, .72);
+}
+.v3-topbar ul { display: flex; flex-wrap: wrap; gap: 6px 22px; margin: 0; padding: 0; list-style: none; }
+.v3-topbar a { color: #fff; font-weight: 600; font-size: .8rem; text-decoration: none; }
+.v3-topbar a:hover { color: var(--teal-light); }
+
+/* ---------- Geometría institucional ---------- */
+.v3 .btn { border-radius: 6px; }
+.v3 .theme-toggle,
+.v3 .nav-toggle { border-radius: 8px; }
+.v3 .gallery__viewport,
+.v3 .gallery__figure { border-radius: 10px; }
+.v3 .gallery__nav { border-radius: 8px; }
+.v3 .gallery__cta { border-radius: 4px; }
+.v3 .gallery__thumb { border-radius: 4px; }
+.v3 .form-card { border-radius: 6px; }
+.v3 .field input[type="text"],
+.v3 .field input[type="email"],
+.v3 .field input[type="tel"],
+.v3 .field select,
+.v3 .field textarea { border-radius: 4px; }
+.v3 .form__status { border-radius: 4px; }
+.v3 .eyebrow::before { height: 3px; border-radius: 0; }
+.v3 .check-list li::before { border-radius: 4px; }
+
+/* ---------- Encabezado numerado ---------- */
+.v3-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  margin-bottom: 44px;
+}
+.v3-head__num {
+  flex: 0 0 auto;
+  min-width: 1.75em;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4.4vw, 3.3rem);
+  line-height: .95;
+  letter-spacing: -.02em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--border-strong);
+}
+.v3-head .eyebrow { margin-bottom: 10px; }
+.v3-head h2 { margin-bottom: 10px; }
+.v3-head p:not(.eyebrow) { max-width: 660px; margin: 0; font-size: 1.02rem; color: var(--muted); }
+.v3-head--center { flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+.v3-head--center .eyebrow { justify-content: center; }
+.v3-head--center p:not(.eyebrow) { margin-inline: auto; }
+.v3-head--light .v3-head__num { -webkit-text-stroke-color: rgba(255, 255, 255, .34); }
+.v3-head--light h2 { color: #fff; }
+
+/* ---------- Hero ---------- */
+.v3-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 92px;
+}
+.v3-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .055) 1px, transparent 1px);
+  background-size: 72px 72px;
+  pointer-events: none;
+}
+.v3-hero::after {
+  content: "";
+  position: absolute;
+  left: -180px;
+  bottom: -240px;
+  width: 540px;
+  height: 540px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(7, 155, 155, .34), rgba(7, 155, 155, 0) 70%);
+  pointer-events: none;
+}
+.v3-hero__grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: 64px;
+  align-items: center;
+}
+.v3-hero h1 { margin-bottom: 20px; color: #fff; }
+.v3-accent { color: var(--teal-light); }
+.v3-hero__lead {
+  max-width: 560px;
+  margin-bottom: 30px;
+  font-size: 1.04rem;
+  color: rgba(232, 238, 244, .86);
+}
+.v3-hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 34px; }
+.v3-hero__points {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 0;
+  margin: 0;
+  padding: 22px 0 0;
+  list-style: none;
+  border-top: 1px solid rgba(255, 255, 255, .16);
+}
+.v3-hero__points li {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-right: 20px;
+  padding-right: 20px;
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  font-family: var(--font-head);
+  font-weight: 600;
+  font-size: .8rem;
+  color: #eaf1f7;
+}
+.v3-hero__points li::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  background: var(--teal-light);
+}
+.v3-hero__points li:last-child { margin-right: 0; padding-right: 0; border-right: 0; }
+
+.v3-hero__visual { position: relative; padding: 14px 0 0 14px; }
+.v3-hero__visual::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48%;
+  height: 46%;
+  border-top: 2px solid var(--teal-light);
+  border-left: 2px solid var(--teal-light);
+  pointer-events: none;
+}
+.v3-hero__frame {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  padding: 10px;
+  background: rgba(255, 255, 255, .05);
+  border: 1px solid rgba(255, 255, 255, .2);
+  overflow: hidden;
+}
+.v3-hero__frame img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 5 / 4.6;
+  object-fit: cover;
+  object-position: 58% 34%;
+}
+.v3-hero__badge {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 350px;
+  margin: -52px 0 0 20px;
+  padding: 18px 20px;
+  background: #0c2742;
+  border-left: 3px solid var(--teal-light);
+  box-shadow: 0 22px 44px -20px rgba(0, 0, 0, .65);
+}
+.v3-hero__badge-num {
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 1.55rem;
+  line-height: 1;
+  color: var(--teal-light);
+}
+.v3-hero__badge strong {
+  display: block;
+  font-family: var(--font-head);
+  font-weight: 700;
+  font-size: .9rem;
+  color: #fff;
+}
+.v3-hero__badge span:not(.v3-hero__badge-num) {
+  display: block;
+  margin-top: 4px;
+  font-size: .8rem;
+  line-height: 1.5;
+  color: rgba(232, 238, 244, .8);
+}
+
+/* ---------- Quiénes somos ---------- */
+.v3-about__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  gap: 64px;
+  align-items: center;
+}
+.v3-about__text .v3-head { margin-bottom: 24px; }
+.v3-about__text p { font-size: .98rem; }
+.v3-about__text p + p { margin-top: 14px; }
+.v3-about__media { position: relative; margin: 0; }
+.v3-about__media::before {
+  content: "";
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  width: 54%;
+  height: 48%;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  pointer-events: none;
+}
+.v3-about__img {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 3.3;
+  background: var(--surface-3);
+}
+.v3-about__img img { width: 100%; height: 100%; object-fit: cover; }
+.v3-about__media figcaption {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  width: calc(100% - 30px);
+  margin: -56px 0 0;
+  padding: 16px 20px;
+  background: var(--navy);
+  color: #fff;
+}
+.v3-about__media figcaption strong { font-family: var(--font-head); font-size: .92rem; }
+.v3-about__media figcaption span { font-size: .8rem; line-height: 1.45; color: rgba(255, 255, 255, .82); }
+
+/* ---------- Especialidades ---------- */
+.v3-services { background: var(--bg-alt); }
+.v3-services .v3-head { margin-bottom: 38px; }
+
+/* ---------- A quiénes atendemos ---------- */
+.v3-aud-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v3-aud {
+  grid-column: span 2;
+  padding: 28px 26px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--border-strong);
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease, background-color .25s ease;
+}
+.v3-aud:nth-child(1),
+.v3-aud:nth-child(2) { grid-column: span 3; padding: 32px 30px; }
+.v3-aud--feature {
+  background: var(--navy-panel);
+  border-color: transparent;
+  border-top-color: var(--teal);
+  color: #e8eef4;
+}
+.v3-aud--feature h3 { color: #fff; }
+.v3-aud--feature p { color: rgba(232, 238, 244, .82); }
+.v3-aud--feature .v3-aud__icon { background: rgba(127, 227, 223, .14); color: var(--teal-light); }
+.v3-aud:not(.v3-aud--feature):hover { border-top-color: var(--teal); transform: translateY(-3px); box-shadow: var(--shadow-md); }
+.v3-aud__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 16px;
+  border-radius: 6px;
+  background: var(--teal-soft);
+  color: var(--link);
+}
+.v3-aud__icon svg { width: 24px; height: 24px; }
+.v3-aud h3 { margin-bottom: 6px; font-size: 1.06rem; }
+.v3-aud:not(.v3-aud--feature) p { margin: 0; font-size: .92rem; color: var(--muted); }
+.v3-aud--feature p { margin: 0; font-size: .92rem; }
+
+/* ---------- Cómo trabajamos ---------- */
+.v3-process { background: var(--bg-alt); }
+.v3-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 36px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v3-step { padding-top: 24px; border-top: 3px solid var(--teal); }
+.v3-step__num {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-head);
+  font-weight: 800;
+  font-size: 2.2rem;
+  line-height: 1;
+  letter-spacing: -.02em;
+  color: var(--heading);
+}
+.v3-step h3 { margin-bottom: 8px; font-size: 1.1rem; }
+.v3-step p { margin: 0; font-size: .95rem; color: var(--muted); }
+.v3-process__cta { margin-top: 38px; }
+
+/* ---------- Por qué elegir MaestroHome ---------- */
+.v3-reasons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.v3-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 24px 26px;
+  background: rgba(255, 255, 255, .045);
+  border: 1px solid rgba(255, 255, 255, .14);
+}
+.v3-reason:last-child { grid-column: 1 / -1; }
+.v3-reason__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border-radius: 4px;
+  background: rgba(127, 227, 223, .14);
+  border: 1px solid rgba(127, 227, 223, .4);
+  color: var(--teal-light);
+}
+.v3-reason__icon svg { width: 18px; height: 18px; }
+.v3-reason h3 { margin-bottom: 4px; font-size: 1.05rem; color: #fff; }
+.v3-reason p { margin: 0; font-size: .93rem; color: rgba(232, 238, 244, .82); }
+
+/* ---------- Contacto ---------- */
+.v3-contact__grid {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  align-items: stretch;
+  box-shadow: var(--shadow-lg);
+}
+.v3-contact__panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 44px 40px;
+}
+.v3-contact__panel h2 { margin-bottom: 14px; }
+.v3 .v3-contact__form {
+  padding: 44px 40px;
+  border-radius: 0;
+  border-left: 0;
+  box-shadow: none;
+}
+
+/* ---------- Footer azul marino ---------- */
+.v3 .site-footer { background: #0a1c30; color: rgba(232, 238, 244, .72); border-top: 3px solid var(--teal); }
+.v3 .site-footer .brand__logo--day { display: none; }
+.v3 .site-footer .brand__logo--night { display: block; }
+.v3 .footer-grid { border-color: rgba(255, 255, 255, .12); }
+.v3 .site-footer .footer-col h2 { color: var(--teal-light); }
+.v3 .site-footer .footer-col a,
+.v3 .site-footer .footer-links a { color: #e8eef4; }
+.v3 .site-footer .footer-col a:hover,
+.v3 .site-footer .footer-links a:hover { color: var(--teal-light); }
+.v3 .footer-disclaimer { color: rgba(232, 238, 244, .62); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1120px) {
+  .v3-hero__grid { gap: 42px; }
+}
+
+@media (max-width: 920px) {
+  .v3-hero { padding: 56px 0 72px; }
+  .v3-hero__grid { grid-template-columns: 1fr; gap: 46px; }
+  .v3-hero__lead { max-width: 640px; }
+  .v3-hero__frame img { aspect-ratio: 16 / 10; object-position: center 34%; }
+  .v3-hero__badge { margin: -44px 0 0 20px; }
+
+  .v3-head { margin-bottom: 34px; gap: 18px; }
+  .v3-about__grid { grid-template-columns: 1fr; gap: 42px; }
+  .v3-about__media { margin-bottom: 16px; }
+
+  .v3-aud-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .v3-aud,
+  .v3-aud:nth-child(1),
+  .v3-aud:nth-child(2) { grid-column: auto; padding: 26px 22px; }
+  .v3-aud:last-child { grid-column: 1 / -1; }
+
+  .v3-contact__grid { grid-template-columns: 1fr; }
+  .v3-contact__panel { padding: 36px 30px; }
+  .v3 .v3-contact__form { padding: 36px 30px; border-left: 1px solid var(--border); }
+}
+
+@media (max-width: 760px) {
+  .v3-steps { grid-template-columns: 1fr; gap: 28px; }
+  .v3-reasons { grid-template-columns: 1fr; }
+  .v3-reason:last-child { grid-column: auto; }
+}
+
+@media (max-width: 600px) {
+  .v3-topbar p { display: none; }
+  .v3-topbar__inner { justify-content: center; min-height: 36px; }
+  .v3-topbar ul { gap: 4px 16px; justify-content: center; }
+  .v3-topbar a { font-size: .74rem; }
+
+  .v3-hero { padding: 40px 0 58px; }
+  .v3-hero__actions .btn { flex: 1 1 100%; }
+  .v3-hero__points { gap: 8px 0; padding-top: 18px; }
+  .v3-hero__points li { font-size: .76rem; margin-right: 12px; padding-right: 12px; border-right: 0; }
+  .v3-hero__visual { padding: 10px 0 0 10px; }
+  .v3-hero__frame { padding: 8px; }
+  .v3-hero__frame img { aspect-ratio: 4 / 3.2; }
+  .v3-hero__badge { margin: -34px 10px 0 14px; padding: 15px 16px; gap: 11px; }
+  .v3-hero__badge-num { font-size: 1.3rem; }
+
+  .v3-head { flex-direction: column; gap: 8px; margin-bottom: 28px; }
+  .v3-head--center { gap: 8px; }
+  .v3-head__num { font-size: 2rem; }
+  .v3-head__num::after { content: ""; display: block; width: 42px; height: 3px; margin-top: 10px; background: var(--teal); }
+  .v3-head--center .v3-head__num::after { margin-inline: auto; }
+  .v3-head--light .v3-head__num::after { background: var(--teal-light); }
+
+  .v3-about__media figcaption { width: calc(100% - 18px); margin-top: -46px; padding: 14px 16px; }
+  .v3-aud-grid { grid-template-columns: 1fr; }
+  .v3-aud:last-child { grid-column: auto; }
+  .v3-contact__panel,
+  .v3 .v3-contact__form { padding: 28px 22px; }
+  .v3-contact__panel .btn { width: 100%; }
+}
